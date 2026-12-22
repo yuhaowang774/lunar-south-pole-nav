@@ -1,5 +1,7 @@
 from config import *
 def name_for(case,i):
+ if case=='fallback' and i!=5:case='stress'
+ if case=='stress' and i not in (5,8):case='hybrid1'
  if case.startswith('hybrid') and i not in (3,4,5):case={'hybrid1':'economy','hybrid2':'econ2','hybrid3':'econ3','hybrid50':'econ50'}[case]
  if case=='noavoid' and i not in (3,4,5):case='guard1'
  return case+f'/s{i}'

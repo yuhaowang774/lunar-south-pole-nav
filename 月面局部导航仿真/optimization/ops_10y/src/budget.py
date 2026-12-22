@@ -4,7 +4,7 @@ def fuel(dv,isp=220.,mass=250.):
  # Dry mass (kg), impulses integrated as magnitudes (m/s), effective Isp in seconds.
  return mass*np.expm1(dv/(9.80665*isp))
 def summarize():
- cases=pd.read_csv('cases.csv').case.to_list()+['hybrid1','hybrid2','hybrid3','hybrid50']
+ cases=pd.read_csv('cases.csv').case.to_list()+['hybrid1','hybrid2','hybrid3','hybrid50','stress','fallback']
  burns=pd.concat([pd.read_csv(c+'/burns.csv') for c in cases],ignore_index=True)
  metrics=pd.concat([pd.read_csv(c+'/metrics.csv') for c in cases],ignore_index=True)
  local=pd.concat([pd.read_csv(c+'/events.csv') for c in cases],ignore_index=True)
@@ -33,7 +33,7 @@ def summarize():
  # A stress envelope combines the largest of the 24 injection efforts on each satellite
  # with the largest actual post-insertion expenditure in the listed years-long scenarios.
  per=[];bud=[]
- for scheme,subset in [('hybrid',['hybrid1','hybrid2','hybrid3','hybrid50']),('guard',['guard1','guard2','guard3','higher','tighter']),('economy',['economy','econ2','econ3','econ50'])]:
+ for scheme,subset in [('hybrid',['hybrid1','hybrid2','hybrid3','hybrid50','stress','fallback']),('guard',['guard1','guard2','guard3','higher','tighter']),('economy',['economy','econ2','econ3','econ50'])]:
   cost=z[z.case.isin(subset)]
   for k in range(1,9):
    q=cost[cost.sat==k]

@@ -1,12 +1,18 @@
-﻿case,insertion,cycle,band,guard,extra,draw,degree,tight
-plain,balanced,28,1,0,0,1,32,False
-economy,cheap,56,4,0,0,1,32,False
-guard1,cheap,28,4,20,2,1,32,False
-guard2,cheap,28,4,20,2,2,32,False
-guard3,cheap,28,4,20,2,3,32,False
-higher,cheap,28,4,20,2,1,50,False
-noavoid,cheap,28,4,0,0,1,32,False
-tighter,cheap,28,4,20,2,1,32,True
-econ2,cheap,56,4,0,0,2,32,False
-econ3,cheap,56,4,0,0,3,32,False
-econ50,cheap,56,4,0,0,1,50,False
+﻿case,insertion,cycle,band,guard,extra,draw,degree,tight,inner,cap
+plain,balanced,28,1,0,0,1,32,False,28,0
+economy,cheap,56,4,0,0,1,32,False,56,0
+guard1,cheap,28,4,20,2,1,32,False,28,9
+guard2,cheap,28,4,20,2,2,32,False,28,9
+guard3,cheap,28,4,20,2,3,32,False,28,9
+higher,cheap,28,4,20,2,1,50,False,28,9
+noavoid,cheap,28,4,0,0,1,32,False,28,0
+tighter,cheap,28,4,20,2,1,32,True,28,9
+econ2,cheap,56,4,0,0,2,32,False,56,0
+econ3,cheap,56,4,0,0,3,32,False,56,0
+econ50,cheap,56,4,0,0,1,50,False,56,0
+hybrid1,cheap,56,4,20,0,1,32,False,28,6
+hybrid2,cheap,56,4,20,0,2,32,False,28,6
+hybrid3,cheap,56,4,20,0,3,32,False,28,6
+hybrid50,cheap,56,4,20,0,1,50,False,28,6
+stress,cheap,56,4,20,0,1 / S5=23 S8=9,32,False,28,6
+fallback,cheap,56,4,20,0,1 / S5=23 S8=9 / S5 period=28,32,False,28,6

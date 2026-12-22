@@ -5,6 +5,8 @@ from optimize_elfo import los,dops,C0,C3
 from datetime import datetime,timedelta
 def stamp(sec):return (datetime(2026,12,1)+timedelta(seconds=float(sec))).isoformat(timespec='seconds')
 def tag(case,i):
+ if case=='fallback' and i!=5:case='stress'
+ if case=='stress' and i not in (5,8):case='hybrid1'
  if case.startswith('hybrid') and i not in (3,4,5):case={'hybrid1':'economy','hybrid2':'econ2','hybrid3':'econ3','hybrid50':'econ50'}[case]
  return f"{'guard1' if case=='noavoid' and i not in [3,4,5] else case}/s{i}"
 def ready(case):
@@ -16,7 +18,13 @@ def data(name):
   assert len(a)>100000 and a.shape[1]==10 and np.isfinite(a).all()
   assert abs(a[0,0])<.001 and abs(a[-1,0]-T)<.01 and np.diff(a[:,0]).min()>0,(name,a[-1,0],np.diff(a[:,0]).min())
   assert np.max(abs(norm(a[:,1:4])-norm(a[:,7:10])))<.0001
-  np.save(f,a)
+  tmp=f.with_suffix(f'.{os.getpid()}.tmp.npy')
+  np.save(tmp,a)
+  try:tmp.rename(f)
+  except FileExistsError:tmp.unlink()
+  except PermissionError:
+   if not f.is_file():raise
+   tmp.unlink()
  return np.load(f,mmap_mode='r')
 def dx(name):
  v=np.loadtxt(name+'.dv',ndmin=2)

@@ -7,7 +7,7 @@ def cp(src,to):
  p.parent.mkdir(exist_ok=True,parents=True)
  shutil.copy2(src,p)
 def files():
- for py in 'config insertion control compact events optimize run_cases check verify hybrid budget replay archive mc_insertion extra_check hybrid_check more plots note html_view audit'.split():
+ for py in 'config insertion control compact events optimize run_cases check verify hybrid budget replay archive mc_insertion extra_check hybrid_check stress_ops fallback more plots note html_view audit audit_actions'.split():
   s=Path(py+'.py')
   if s.exists():cp(s,'src/'+s.name)
  cp(ref/'solution/design.csv','inputs/solution/design.csv')
@@ -15,7 +15,7 @@ def files():
  cp(ref/'navigation.csv','inputs/uncontrolled.csv')
  cp(ref/'initial_states.csv','inputs/reference_states.csv')
  for i in range(1,9):cp(f'apo{i}.npy',f'inputs/apo{i}.npy')
- for s in ['grid','hybrid_grid','insert','insert_plan','insert_rank','encounters','cases','impulse']:
+ for s in ['grid','hybrid_grid','insert','insert_plan','insert_rank','encounters','impulse','command_validation']:
   if Path(s+'.csv').exists():cp(s+'.csv','data/'+s+'.csv')
  import importlib.metadata as md
  deps=[m+'=='+md.version(m) for m in ['numpy','pandas','scipy','numba','matplotlib','markdown','beautifulsoup4']]
@@ -39,6 +39,11 @@ def archive():
   output.write_text(script,encoding='ascii')
   for ext in ['run','dv']:cp(tag+'.'+ext,'gmat/'+tag+'.'+ext)
   return 'gmat/'+tag
+ base=pd.read_csv('cases.csv')
+ base['inner']=base.cycle
+ base['cap']=np.where(base.guard>0,9,0)
+ addon=pd.DataFrame([dict(case=key,insertion='cheap',cycle=56,inner=28,band=4,guard=20,extra=0,cap=6,draw=d,degree=deg,tight=False) for key,d,deg in [('hybrid1',1,32),('hybrid2',2,32),('hybrid3',3,32),('hybrid50',1,50),('stress','1 / S5=23 S8=9',32),('fallback','1 / S5=23 S8=9 / S5 period=28',32)]])
+ save(pd.concat([base,addon]),dst/'data/cases.csv')
  costs=pd.read_csv('comparison.csv')
  encl=[]
  for case in costs.case:
