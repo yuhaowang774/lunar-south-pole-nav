@@ -1,0 +1,43 @@
+user: lat -89.6601 lon 129.1721 h -2.765 km; horizon min/med/max = 20.1 / 21.1 / 22.9 deg
+3信标
+  az 350.0 el 20.5 dist 10.75 km lat -89.308 lon 124.1 h 1283 m visible=True
+  az 129.6 el 22.3 dist 10.39 km lat -89.710 lon 194.4 h 1519 m visible=True
+  az 230.4 el 21.4 dist 10.13 km lat -89.713 lon 65.5 h 1240 m visible=True
+6信标
+  az 350.0 el 20.5 dist 10.75 km lat -89.308 lon 124.1 h 1283 m visible=True
+  az 70.0 el 21.0 dist 10.02 km lat -89.451 lon 163.6 h 1117 m visible=True
+  az 129.6 el 22.3 dist 10.39 km lat -89.710 lon 194.4 h 1519 m visible=True
+  az 171.8 el 22.1 dist 9.80 km lat -89.950 lon 195.6 h 1248 m visible=True
+  az 230.4 el 21.4 dist 10.13 km lat -89.713 lon 65.5 h 1240 m visible=True
+  az 309.7 el 21.2 dist 10.08 km lat -89.392 lon 104.3 h 1163 m visible=True
+episode files: ['elfo8_moonfixed_60s_ep1.txt', 'elfo8_moonfixed_60s_ep2.txt', 'elfo8_moonfixed_60s_ep3.txt']
+月面局部导航几何仿真（真实 LOLA DEM + 3 次独立 24 h GMAT 8 星，Luna BodyInertial 初始化）
+DEM: LOLA LDEM_875S_20M (20 m/px, 1737.4 km 球参考), 窗口 1802x1802
+用户: lat -89.6601 lon 129.1721 h -2.765 km; 地形地平线 min/median/max = 20.13 / 21.12 / 22.86 deg
+历元文件: elfo8_moonfixed_60s_ep1.txt, elfo8_moonfixed_60s_ep2.txt, elfo8_moonfixed_60s_ep3.txt
+信标站址（DEM 实测坑缘点）:
+  [3信标] az 350.0 el 20.5 dist 10.75 km lat -89.308 lon 124.1 h 1283 m visible=True
+  [3信标] az 129.6 el 22.3 dist 10.39 km lat -89.710 lon 194.4 h 1519 m visible=True
+  [3信标] az 230.4 el 21.4 dist 10.13 km lat -89.713 lon 65.5 h 1240 m visible=True
+  [6信标] az 350.0 el 20.5 dist 10.75 km lat -89.308 lon 124.1 h 1283 m visible=True
+  [6信标] az 70.0 el 21.0 dist 10.02 km lat -89.451 lon 163.6 h 1117 m visible=True
+  [6信标] az 129.6 el 22.3 dist 10.39 km lat -89.710 lon 194.4 h 1519 m visible=True
+  [6信标] az 171.8 el 22.1 dist 9.80 km lat -89.950 lon 195.6 h 1248 m visible=True
+  [6信标] az 230.4 el 21.4 dist 10.13 km lat -89.713 lon 65.5 h 1240 m visible=True
+  [6信标] az 309.7 el 21.2 dist 10.08 km lat -89.392 lon 104.3 h 1163 m visible=True
+
+        scenario mode  beacons  availability_pct  mean_sat_visible  min_sat_visible  mean_source_visible  median_HDOP  median_VDOP  median_PDOP  median_GDOP  p95_GDOP  median_cond_H  unavailable_pct
+   开阔（5°掩膜）· 仅8星 open        0             100.0          7.060143                5             7.060143     1.750710     4.338449     4.732509     5.857480 11.728092      19.561570              0.0
+   坑底真实DEM · 仅8星  dem        0             100.0          6.628267                5             6.628267     1.979643     6.124263     6.396026     8.111680 17.208117      26.860142              0.0
+坑底真实DEM · 8星+3信标  dem        3             100.0          6.628267                5             9.628267     0.919497     1.539484     1.803005     2.091614  2.183691       6.944502              0.0
+坑底真实DEM · 8星+6信标  dem        6             100.0          6.628267                5            12.628267     0.736290     1.274886     1.471034     1.672465  1.764454       6.189026              0.0
+
+各历元中位 GDOP:
+  开阔（5°掩膜）· 仅8星: ['5.77', '5.91', '5.91']
+  坑底真实DEM · 仅8星: ['8.06', '8.17', '8.11']
+  坑底真实DEM · 8星+3信标: ['2.10', '2.09', '2.08']
+  坑底真实DEM · 8星+6信标: ['1.67', '1.67', '1.68']
+
+坑底仅8星 -> +3信标: HDOP 1.98→0.92 (-53.6%), VDOP 6.12→1.54 (-74.9%), GDOP 8.11→2.09 (-74.2%, P95 17.21→2.18)
+坑底仅8星 -> +6信标: HDOP 1.98→0.74 (-62.8%), VDOP 6.12→1.27 (-79.2%), GDOP 8.11→1.67 (-79.4%, P95 17.21→1.76)
+

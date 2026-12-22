@@ -1,0 +1,770 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>八星 ELFO 环月星座的十年联合优化与扰动验证</title><style>
+*{box-sizing:border-box}body{margin:0;color:#1a364b;background:#f3f7fa;font:16px/1.86 "Microsoft YaHei","PingFang SC",sans-serif}a{color:#086d74;text-underline-offset:4px}a:hover{color:#a44925}
+main{max-width:1450px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;padding:27px}
+aside{position:sticky;top:30px;align-self:start;font-size:15px}aside strong{font-size:21px;letter-spacing:1px;display:block;margin:0 9px 18px;color:#10304b}aside a{display:block;text-decoration:none;padding:8px 12px;color:#25455a;border-radius:5px}aside a:hover{background:white}small{color:#207e7b;margin-right:10px;letter-spacing:1px}aside hr{border:none;border-top:1px solid #c5d6df;margin:20px 0}
+article{background:#fff;box-shadow:0 4px 45px #1547700c;border-radius:12px;overflow:hidden}header{background:#10364e;padding:40px 5.3% 38px;color:white;border-top:6px solid #158780}
+.kicker{font-size:14px;letter-spacing:2px;color:#afe3df;font-weight:bold}h1{font-size:clamp(25px,2.45vw,36px);line-height:1.42;margin:12px 0 26px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;border-top:1px solid #406274;padding-top:20px}.bar span{color:#d1e6ed;font-size:13px}.bar b{display:block;font-size:clamp(20px,1.95vw,27px);line-height:1.55;font-variant-numeric:tabular-nums}
+section{padding:18px 5.3% 56px}.note{padding:14px 19px;border-left:4px solid #bd5b31;background:#fff6ee;color:#603019}.note strong{color:#983c19}
+h2{color:#113a53;font-size:25px;margin:52px 0 12px;padding-top:23px;border-top:1px solid #cbdbe4;line-height:1.45}h3{font-size:20px;color:#125963;margin:32px 0 10px}
+img{display:block;width:100%;height:auto}.picture{display:block;margin:28px 0 16px}.wide,pre{overflow-x:auto;margin:19px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:14px;white-space:nowrap}td,th{padding:8px 11px;border-bottom:1px solid #dae5e9;text-align:right}th{color:white;background:#22536a;font-weight:500}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#f1f7f8}tr:hover td{background:#e0f3f1}li{margin:10px 0}ul,ol{padding-left:22px}pre{background:#eff5f8;color:#173c56;padding:15px;font-size:13px}
+@media(max-width:980px){main{display:block;padding:8px}aside{position:static;display:flex;overflow:auto;white-space:nowrap;gap:3px}aside hr,aside strong{display:none}aside a{font-size:14px}.bar{grid-template-columns:1fr 1fr}header{padding:25px 5%}section{padding:12px 5%}h2{font-size:21px}body{font-size:15px}}@media print{aside{display:none}main{display:block;padding:0}article{box-shadow:none}h2,h3{break-after:avoid}img,table{break-inside:avoid}body{font-size:11pt}table{font-size:8pt}td,th{padding:4px}header,th{color:black;background:white}.kicker,.bar span{color:#226879}.wide,pre{overflow:visible}pre{white-space:pre-wrap}}
+</style></head><body><main><aside><strong>ELFO　/　08</strong><a href="#home">研究结论</a><a href="#s1"><small>01</small> 初始轨道与构型</a><a href="#s2"><small>02</small> 任务期性能</a><a href="#s3"><small>03</small> 模型敏感性</a><a href="#s4"><small>04</small> 入轨偏差试验</a><a href="#s5"><small>05</small> 冻结特性</a><a href="#s6"><small>06</small> 优化与选型</a><a href="#s7"><small>07</small> 动力学与几何</a><a href="#s8"><small>08</small> 复算方法</a><hr><a href="elements.csv">逐星根数表 ↗</a><a href="search/compare.csv">入围构型对照 ↗</a><a href="gmat/manifest.csv">GMAT 文件索引 ↗</a></aside>
+<article id="home"><header><div class="kicker">沙克尔顿坑底 P1　 /　 GMAT 十年仿真　 /　 六面标称方案</div><h1>八星 ELFO 环月星座的十年联合优化与扰动验证</h1><div class="bar"><div><span>十年五星覆盖率</span><b>98.35%</b></div><div><span>最低近月点高度</span><b>199.57 km</b></div><div><span>最近星间距</span><b>16.23 km</b></div><div><span>三信标 VDOP 中位数</span><b>1.677</b></div></div></header><section>
+<p><strong>本次选出 6 个初始轨道面，按面编号分配 1 + 1 + 2 + 2 + 1 + 1 颗卫星。</strong> 以沙克尔顿坑底 P1 为评价点，在相同的 GRGM900C 32×32 引力和光压模型下，十年内至少可见五星的分钟占比从 90.44% 变为 98.35%，最少可见星数从 2 变为 4，最近星间距从 4.29 km 变为 16.23 km。标称构型通过本次五项工程筛选。</p>
+<p class="note"><strong>验证结论</strong>　将月球引力提高到 50×50 后，通过本次五项工程筛选。按每轴 100 m 和 0.1 m/s 的 1σ 入轨误差抽样，六面和四面构型在全部三组十年试验中都出现了可见星数不足四颗和星间距小于 10 km 的情况。建议以六面方案作为导航几何基线，以四面方案作为全顺行组网对照。现有证据不足以承诺十年免维护、严格冻结或全局最优。</p>
+<p>本研究沿用项目 8 星、半长轴 9750 km 和坑底三信标配置。此前课程材料采用的是 <a href="../README.md">56 天方案</a>，另有 <a href="../freeze_10y/README.md">旧十年研究</a>。本文的“原两面”对照取后者的 e = 0.720 初值，按本次动力学重新传播。不能把三套数据拼成同一次仿真。</p>
+<p><a class="picture" href="overview.png" title="查看原图"><img alt="十年逐年对比" src="overview.png"/></a></p>
+<h2 id="s1">1　初始轨道与可复算输入</h2>
+<p>历元为 2026-12-01 00:00:00 UTC，初始瞬时根数采用 GMAT 的 Luna / BodyInertial 坐标系。Ω 是升交点赤经，ω 是近月点幅角，M 是平近点角，TA 是由开普勒方程换算的真近点角。GMAT 输入 TA。角度单位为度，高度与距离单位为 km。初始面按相同的 i 与 Ω 分组，不要求此后始终共面。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>星号</th>
+<th style="text-align: right;">面</th>
+<th style="text-align: right;">e</th>
+<th style="text-align: right;">i</th>
+<th style="text-align: right;">Ω</th>
+<th style="text-align: right;">ω</th>
+<th style="text-align: right;">M</th>
+<th style="text-align: right;">TA</th>
+<th style="text-align: right;">初始近月点高度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.757</td>
+<td style="text-align: right;">64.140692</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">93.744146</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">165.329451</td>
+<td style="text-align: right;">631.9</td>
+</tr>
+<tr>
+<td>S2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.771</td>
+<td style="text-align: right;">58.900530</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">93.333622</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">168.321136</td>
+<td style="text-align: right;">495.4</td>
+</tr>
+<tr>
+<td>S3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">57.334572</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">90.636758</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">168.954879</td>
+<td style="text-align: right;">651.4</td>
+</tr>
+<tr>
+<td>S4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">57.334572</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">90.636758</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">188.716400</td>
+<td style="text-align: right;">651.4</td>
+</tr>
+<tr>
+<td>S5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.771</td>
+<td style="text-align: right;">60.555941</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">86.003300</td>
+<td style="text-align: right;">330</td>
+<td style="text-align: right;">232.650534</td>
+<td style="text-align: right;">495.4</td>
+</tr>
+<tr>
+<td>S6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.771</td>
+<td style="text-align: right;">60.555941</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">86.003300</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">173.829807</td>
+<td style="text-align: right;">495.4</td>
+</tr>
+<tr>
+<td>S7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.765</td>
+<td style="text-align: right;">118.883463</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">86.283743</td>
+<td style="text-align: right;">285</td>
+<td style="text-align: right;">206.274628</td>
+<td style="text-align: right;">553.9</td>
+</tr>
+<tr>
+<td>S8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.720</td>
+<td style="text-align: right;">57.482988</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">90.000000</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">992.6</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="elements.csv">高精度根数表</a> · <a href="design.csv">逐星编号和轨道诊断</a> · <a href="data/initial_states.csv">惯性系初始位置与速度</a> · <a href="gmat/nominal/">标称 GMAT 输入和执行日志</a></p>
+<p><a class="picture" href="layout.png" title="查看原图"><img alt="两套星座轨道面及平近点角" src="layout.png"/></a></p>
+<h3>组网代价与备选方案</h3>
+<p>标称方案为 7 颗顺行星和 1 颗逆行星。S7 的 i = 118.883463°，其部署与维护成本未进入评分。六面与七面方案的 J 相差仅 0.00084。若只追求五星覆盖，本次复核的最高值为 99.87%，对应 solution/rank_3，但其间距 13.02 km 和 G95 = 2.677 均逊于标称方案。</p>
+<p>考虑组网简化，另行核验全顺行的四面八星备选。其 Ω 分别为 0°、108°、252°、210°，对应两星的 M 分别为 115° 与 295°、130° 与 220°、60° 与 150°、0° 与 225°。各工况采用同一历元和相同受光参数。两种构型中有五条初始状态相同的轨迹，按标签复用同模型的传播结果。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>工况</th>
+<th style="text-align: right;">最低高度 km</th>
+<th style="text-align: right;">最小间距 km</th>
+<th style="text-align: right;">最少星数</th>
+<th style="text-align: right;">≥5 星</th>
+<th style="text-align: right;">纯星可解</th>
+<th style="text-align: right;">V50</th>
+<th style="text-align: right;">G50</th>
+<th style="text-align: right;">G95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>六面 · 32×32</td>
+<td style="text-align: right;">199.6</td>
+<td style="text-align: right;">16.228</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.35%</td>
+<td style="text-align: right;">99.99958%</td>
+<td style="text-align: right;">1.677</td>
+<td style="text-align: right;">2.207</td>
+<td style="text-align: right;">2.433</td>
+</tr>
+<tr>
+<td>四面 · 32×32</td>
+<td style="text-align: right;">207.5</td>
+<td style="text-align: right;">16.228</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.25%</td>
+<td style="text-align: right;">99.99947%</td>
+<td style="text-align: right;">1.692</td>
+<td style="text-align: right;">2.220</td>
+<td style="text-align: right;">2.504</td>
+</tr>
+<tr>
+<td>六面 · 50×50</td>
+<td style="text-align: right;">199.6</td>
+<td style="text-align: right;">17.479</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.35%</td>
+<td style="text-align: right;">99.99954%</td>
+<td style="text-align: right;">1.677</td>
+<td style="text-align: right;">2.207</td>
+<td style="text-align: right;">2.433</td>
+</tr>
+<tr>
+<td>四面 · 50×50</td>
+<td style="text-align: right;">207.5</td>
+<td style="text-align: right;">17.549</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.25%</td>
+<td style="text-align: right;">99.99943%</td>
+<td style="text-align: right;">1.692</td>
+<td style="text-align: right;">2.220</td>
+<td style="text-align: right;">2.504</td>
+</tr>
+</tbody>
+</table></div>
+<p>四面备选在 50×50 时通过本次五项工程筛选。下文对两种方案使用配对入轨误差。<a href="alternative/elements.csv">四面根数</a> · <a href="alternative/four50_performance.csv">四面高阶复核</a> · <a href="alternative/events.csv">四面极值复核</a> · <a href="data/finalist_elements.csv">所有入围构型根数</a></p>
+<h2 id="s2">2　任务期性能</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>工况</th>
+<th style="text-align: right;">最低高度 km</th>
+<th style="text-align: right;">最小间距 km</th>
+<th style="text-align: right;">最少星数</th>
+<th style="text-align: right;">≥5 星</th>
+<th style="text-align: right;">纯星可解</th>
+<th style="text-align: right;">V50</th>
+<th style="text-align: right;">G50</th>
+<th style="text-align: right;">G95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原两面 · 十年</td>
+<td style="text-align: right;">392.4</td>
+<td style="text-align: right;">4.285</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">90.44%</td>
+<td style="text-align: right;">97.90%</td>
+<td style="text-align: right;">1.970</td>
+<td style="text-align: right;">2.499</td>
+<td style="text-align: right;">3.261</td>
+</tr>
+<tr>
+<td>联合优化 · 1 年</td>
+<td style="text-align: right;">242.8</td>
+<td style="text-align: right;">23.199</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">95.82%</td>
+<td style="text-align: right;">99.99772%</td>
+<td style="text-align: right;">1.664</td>
+<td style="text-align: right;">2.194</td>
+<td style="text-align: right;">2.452</td>
+</tr>
+<tr>
+<td>联合优化 · 5 年</td>
+<td style="text-align: right;">242.8</td>
+<td style="text-align: right;">17.168</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">97.40%</td>
+<td style="text-align: right;">99.99939%</td>
+<td style="text-align: right;">1.672</td>
+<td style="text-align: right;">2.202</td>
+<td style="text-align: right;">2.385</td>
+</tr>
+<tr>
+<td>联合优化 · 10 年</td>
+<td style="text-align: right;">199.6</td>
+<td style="text-align: right;">16.228</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.35%</td>
+<td style="text-align: right;">99.99958%</td>
+<td style="text-align: right;">1.677</td>
+<td style="text-align: right;">2.207</td>
+<td style="text-align: right;">2.433</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>十年共有 5,260,321 个分钟样本，含首尾。标称构型少于四星共 0 个，少于五星共 86,985 个，连续少于五星最长 241 个样本。单年最差的五星占比为 95.59%。</li>
+<li>纯卫星几何可解率为 99.99958%，最长不可解记录为 2 个分钟样本。纯卫星 PDOP ≤ 10 占 76.32%。加三座信标后几何可解率为 100.00%，VDOP 的第 95 百分位为 1.910。V50、G50 和 G95 分别为加信标后的 VDOP 中位数、GDOP 中位数和 GDOP 第 95 百分位。</li>
+<li>标称最近接近发生于约 2034-11-21 00:39:08 UTC，星对为 S3-S4，局部复算为 16.2284 km。最低近月点约在 2034-04-20 04:30:52 UTC，来自 S7，局部复算值为 199.567 km。未来时间按经过秒数换算，未预报未来闰秒。</li>
+<li>原项目的几何求解程序在可见星不足 4 颗，或消去钟差后的几何矩阵行列式小于 1e−11 等情况下返回不可解标记。标称方案有 22 个纯星样本被标记，均正好可见四星。用奇异值分解独立检查，这些历元的纯星 GDOP 为 10,824 至 1,006,412，几何条件极差。<a href="data/weak_geometry.csv">逐例诊断</a></li>
+<li>五项工程筛选采用最低球面高度 ≥ 100 km、星间距 ≥ 10 km、每分钟至少四星、含三信标的 V50 &lt; 1.8 和 G50 &lt; 2.5。至少五星作为优先目标。阈值用于本次比较，10 km 不能直接转换为碰撞概率。</li>
+</ul>
+<p><a href="data/navigation.csv">逐年和累计导航指标</a> · <a href="data/approaches.csv">分段近接记录</a> · <a href="data/checks_1s.csv">一秒步长局部复算</a></p>
+<h2 id="s3">3　引力、光压和积分精度的独立对照</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>工况</th>
+<th style="text-align: right;">最低高度 km</th>
+<th style="text-align: right;">最小间距 km</th>
+<th style="text-align: right;">最少星数</th>
+<th style="text-align: right;">≥5 星</th>
+<th style="text-align: right;">纯星可解</th>
+<th style="text-align: right;">V50</th>
+<th style="text-align: right;">G50</th>
+<th style="text-align: right;">G95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32×32 开光压</td>
+<td style="text-align: right;">199.6</td>
+<td style="text-align: right;">16.228</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.35%</td>
+<td style="text-align: right;">99.99958%</td>
+<td style="text-align: right;">1.677</td>
+<td style="text-align: right;">2.207</td>
+<td style="text-align: right;">2.433</td>
+</tr>
+<tr>
+<td>50×50 开光压</td>
+<td style="text-align: right;">199.6</td>
+<td style="text-align: right;">17.479</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.35%</td>
+<td style="text-align: right;">99.99954%</td>
+<td style="text-align: right;">1.677</td>
+<td style="text-align: right;">2.207</td>
+<td style="text-align: right;">2.433</td>
+</tr>
+<tr>
+<td>32×32 收紧积分</td>
+<td style="text-align: right;">199.6</td>
+<td style="text-align: right;">16.327</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.35%</td>
+<td style="text-align: right;">99.99964%</td>
+<td style="text-align: right;">1.677</td>
+<td style="text-align: right;">2.207</td>
+<td style="text-align: right;">2.433</td>
+</tr>
+<tr>
+<td>32×32 关光压</td>
+<td style="text-align: right;">179.6</td>
+<td style="text-align: right;">4.387</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">96.83%</td>
+<td style="text-align: right;">99.48%</td>
+<td style="text-align: right;">1.684</td>
+<td style="text-align: right;">2.211</td>
+<td style="text-align: right;">2.482</td>
+</tr>
+<tr>
+<td>入轨误差 1</td>
+<td style="text-align: right;">201.6</td>
+<td style="text-align: right;">4.452</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">93.92%</td>
+<td style="text-align: right;">99.07%</td>
+<td style="text-align: right;">1.685</td>
+<td style="text-align: right;">2.209</td>
+<td style="text-align: right;">2.571</td>
+</tr>
+<tr>
+<td>入轨误差 2</td>
+<td style="text-align: right;">198.5</td>
+<td style="text-align: right;">3.939</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">94.68%</td>
+<td style="text-align: right;">98.98%</td>
+<td style="text-align: right;">1.684</td>
+<td style="text-align: right;">2.206</td>
+<td style="text-align: right;">2.549</td>
+</tr>
+<tr>
+<td>入轨误差 3</td>
+<td style="text-align: right;">197.4</td>
+<td style="text-align: right;">9.697</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">95.16%</td>
+<td style="text-align: right;">99.26%</td>
+<td style="text-align: right;">1.686</td>
+<td style="text-align: right;">2.209</td>
+<td style="text-align: right;">2.607</td>
+</tr>
+</tbody>
+</table></div>
+<p>引力、光压和积分精度三项对照均保持初始根数不变，分别修改一类设置。提高引力阶次后，十年五星占比变化 -0.001 个百分点，最近间距变化 +1.250 km。关掉光压后对应变化为 -1.518 个百分点和 -11.842 km。积分精度收紧后对应变化为 +0.001 个百分点和 +0.099 km。</p>
+<p>十年末，同编号卫星相对标称状态的最大位置差在 50×50、收紧积分、关闭光压三组分别为 20.86、114.25、7235.68 km。长期相位差会改变近接时刻和星对，这一差值只反映模型或数值设置敏感性。收紧积分所得位置之差大于引力阶次对照，十年末的绝对星历精度尚未收敛。基于本次结果可以比较方案的覆盖率与间距余量，不能据此直接确定在轨避碰时刻。50×50 仍是截断模型，未作无限阶收敛证明。</p>
+<p><a href="data/phase_differences.csv">各组相位与位置差</a> · <a href="gmat/higher/">50×50 输入</a> · <a href="gmat/tight/">积分精度对照</a> · <a href="gmat/no_srp/">关闭光压对照</a></p>
+<h2 id="s4">4　入轨误差和相位敏感性</h2>
+<p>缺少实际入轨协方差，本次在历元的月心惯性笛卡尔系中给每颗星独立叠加零均值高斯误差，每个位置分量 1σ = 100 m，每个速度分量 1σ = 0.1 m/s。各轴、各星相互独立，随机种子 20261222。没有模拟共模发射偏差、轨道确定更新或入轨后修正。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>前 56 天指标</th>
+<th style="text-align: right;">标称</th>
+<th style="text-align: right;">24 组范围</th>
+<th style="text-align: right;">24 组中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最低分钟高度 km</td>
+<td style="text-align: right;">243.12</td>
+<td style="text-align: right;">241.05 至 244.28</td>
+<td style="text-align: right;">242.67</td>
+</tr>
+<tr>
+<td>最小间距 km</td>
+<td style="text-align: right;">34.553</td>
+<td style="text-align: right;">21.094 至 55.481</td>
+<td style="text-align: right;">34.790</td>
+</tr>
+<tr>
+<td>最少星数</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4 至 4</td>
+<td style="text-align: right;">4.0</td>
+</tr>
+<tr>
+<td>≥5 星占比 %</td>
+<td style="text-align: right;">93.412</td>
+<td style="text-align: right;">92.289 至 94.443</td>
+<td style="text-align: right;">93.278</td>
+</tr>
+<tr>
+<td>纯星可解率 %</td>
+<td style="text-align: right;">99.999</td>
+<td style="text-align: right;">99.996 至 100.000</td>
+<td style="text-align: right;">100.000</td>
+</tr>
+<tr>
+<td>V50</td>
+<td style="text-align: right;">1.723</td>
+<td style="text-align: right;">1.714 至 1.729</td>
+<td style="text-align: right;">1.722</td>
+</tr>
+<tr>
+<td>G50</td>
+<td style="text-align: right;">2.233</td>
+<td style="text-align: right;">2.226 至 2.242</td>
+<td style="text-align: right;">2.233</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>六面方案前 56 天有 24 组同时满足每分钟至少四星和 10 km 间距筛选。取事先指定的前 3 组延长至十年。十年最小间距范围 3.939 至 9.697 km，五星占比范围 93.92% 至 95.16%。前 56 天与十年统计存在重叠，合计仍为 24 组独立入轨样本。</li>
+<li>本模型中卫星相互间没有动力学耦合。将每星 3 条完整偏差轨迹按统一时轴交叉组合，可得到 3⁸ = 6,561 个组合。861 / 6561 个组合通过间距筛选，0 / 6561 个组合在所有分钟上至少可见四星，两者同时满足的有 0 个。组合共享 24 条轨迹，彼此相关，只用于查找薄弱环节，不能视作 6,561 次独立蒙特卡洛试验。</li>
+<li>速度偏差会改变轨道能量与相位演化。工程上应在入轨定轨后更新近接预报，优先修正半长轴和面内相位，再评估维持周期与 Δv。实际容差、可靠度及机动预算需用真实协方差、姿态和测控方案重算。</li>
+</ul>
+<h3>四面与六面的配对误差试验</h3>
+<p>在相同的三组十年入轨偏差下，比较两种构型。保持五颗共同卫星的扰动相同，四面 S1 至 S8 的误差向量依次取自六面 S1、S2、S3、S4、S5、S6、S8、S7。两组均开启光压并采用 32×32 引力。下表按误差样本交替列出。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>工况</th>
+<th style="text-align: right;">最低高度 km</th>
+<th style="text-align: right;">最小间距 km</th>
+<th style="text-align: right;">最少星数</th>
+<th style="text-align: right;">≥5 星</th>
+<th style="text-align: right;">纯星可解</th>
+<th style="text-align: right;">V50</th>
+<th style="text-align: right;">G50</th>
+<th style="text-align: right;">G95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>六面 · 偏差 1</td>
+<td style="text-align: right;">201.6</td>
+<td style="text-align: right;">4.452</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">93.92%</td>
+<td style="text-align: right;">99.07%</td>
+<td style="text-align: right;">1.685</td>
+<td style="text-align: right;">2.209</td>
+<td style="text-align: right;">2.571</td>
+</tr>
+<tr>
+<td>四面 · 偏差 1</td>
+<td style="text-align: right;">200.1</td>
+<td style="text-align: right;">4.452</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">95.77%</td>
+<td style="text-align: right;">99.39%</td>
+<td style="text-align: right;">1.687</td>
+<td style="text-align: right;">2.214</td>
+<td style="text-align: right;">2.582</td>
+</tr>
+<tr>
+<td>六面 · 偏差 2</td>
+<td style="text-align: right;">198.5</td>
+<td style="text-align: right;">3.939</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">94.68%</td>
+<td style="text-align: right;">98.98%</td>
+<td style="text-align: right;">1.684</td>
+<td style="text-align: right;">2.206</td>
+<td style="text-align: right;">2.549</td>
+</tr>
+<tr>
+<td>四面 · 偏差 2</td>
+<td style="text-align: right;">204.5</td>
+<td style="text-align: right;">3.974</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">95.06%</td>
+<td style="text-align: right;">99.41%</td>
+<td style="text-align: right;">1.698</td>
+<td style="text-align: right;">2.226</td>
+<td style="text-align: right;">2.641</td>
+</tr>
+<tr>
+<td>六面 · 偏差 3</td>
+<td style="text-align: right;">197.4</td>
+<td style="text-align: right;">9.697</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">95.16%</td>
+<td style="text-align: right;">99.26%</td>
+<td style="text-align: right;">1.686</td>
+<td style="text-align: right;">2.209</td>
+<td style="text-align: right;">2.607</td>
+</tr>
+<tr>
+<td>四面 · 偏差 3</td>
+<td style="text-align: right;">202.2</td>
+<td style="text-align: right;">2.884</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">96.57%</td>
+<td style="text-align: right;">99.44%</td>
+<td style="text-align: right;">1.702</td>
+<td style="text-align: right;">2.228</td>
+<td style="text-align: right;">2.601</td>
+</tr>
+</tbody>
+</table></div>
+<p>四面备选通过五项筛选的有 0 组，六面方案有 0 组。每个构型仅有三组十年样本，不足以对真实可靠度排序。下图和 6,561 个交叉组合仅针对六面方案。</p>
+<h3>多久后会出现问题</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>构型与样本</th>
+<th style="text-align: right;">首次少于四星 / 天</th>
+<th style="text-align: right;">少于四星的分钟数</th>
+<th style="text-align: right;">首次小于 10 km / 天</th>
+<th style="text-align: right;">首次越线星对</th>
+<th style="text-align: right;">该次最小间距 km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>六面 · 1</td>
+<td style="text-align: right;">83.41</td>
+<td style="text-align: right;">48993</td>
+<td style="text-align: right;">612.85</td>
+<td style="text-align: right;">S6-S8</td>
+<td style="text-align: right;">4.45</td>
+</tr>
+<tr>
+<td>六面 · 2</td>
+<td style="text-align: right;">587.40</td>
+<td style="text-align: right;">53823</td>
+<td style="text-align: right;">423.71</td>
+<td style="text-align: right;">S6-S8</td>
+<td style="text-align: right;">6.16</td>
+</tr>
+<tr>
+<td>六面 · 3</td>
+<td style="text-align: right;">251.45</td>
+<td style="text-align: right;">38773</td>
+<td style="text-align: right;">958.08</td>
+<td style="text-align: right;">S1-S3</td>
+<td style="text-align: right;">9.70</td>
+</tr>
+<tr>
+<td>四面 · 1</td>
+<td style="text-align: right;">209.78</td>
+<td style="text-align: right;">31978</td>
+<td style="text-align: right;">612.85</td>
+<td style="text-align: right;">S6-S7</td>
+<td style="text-align: right;">4.45</td>
+</tr>
+<tr>
+<td>四面 · 2</td>
+<td style="text-align: right;">318.71</td>
+<td style="text-align: right;">30896</td>
+<td style="text-align: right;">423.71</td>
+<td style="text-align: right;">S6-S7</td>
+<td style="text-align: right;">6.16</td>
+</tr>
+<tr>
+<td>四面 · 3</td>
+<td style="text-align: right;">335.43</td>
+<td style="text-align: right;">29585</td>
+<td style="text-align: right;">26.86</td>
+<td style="text-align: right;">S6-S8</td>
+<td style="text-align: right;">8.61</td>
+</tr>
+</tbody>
+</table></div>
+<p>时间从初始历元算起。四面样本 3 在第 26.86 天即进入 10 km 内，是两套构型六条误差长弧中最早的越线事件。少于四星按首个不满足条件的分钟样本计。星间距先筛查每分钟间的相对线段，对估计距离小于 15 km 的邻域用惯性系星历求极小值并反解首次进入 10 km 的时刻。表中间距仅指第一次越线事件，可能高于十年的最小间距。六面方案三组长弧中最早在第 83.41 天出现不足四星，最早在第 423.71 天进入 10 km。56 天试验未覆盖这些事件。最早检出时间不构成安全轨控周期。</p>
+<p><a href="data/first_crossings.csv">首次越线时刻</a> · <a href="alternative/errors.csv">四面偏差输入</a> · <a href="alternative/events_errors.csv">四面极值复算</a></p>
+<p><a class="picture" href="errors.png" title="查看原图"><img alt="独立入轨样本" src="errors.png"/></a></p>
+<p><a href="data/errors.csv">每颗星的注入误差</a> · <a href="data/mc_summary.csv">前 56 天样本</a> · <a href="data/stress.csv">十年重组压力测试</a> · <a href="data/stress_pairs.csv">252 种星对与误差搭配</a></p>
+<h2 id="s5">5　冻结特性诊断</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>卫星</th>
+<th style="text-align: right;">最低高度 km</th>
+<th style="text-align: right;">最高近月点 km</th>
+<th style="text-align: right;">28 日平均 e 范围</th>
+<th style="text-align: right;">28 日平均 ω 范围（°）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td style="text-align: right;">224.6</td>
+<td style="text-align: right;">871.6</td>
+<td style="text-align: right;">0.7513–0.7803</td>
+<td style="text-align: right;">83.76–98.86</td>
+</tr>
+<tr>
+<td>S2</td>
+<td style="text-align: right;">306.2</td>
+<td style="text-align: right;">970.6</td>
+<td style="text-align: right;">0.7407–0.7724</td>
+<td style="text-align: right;">82.18–97.99</td>
+</tr>
+<tr>
+<td>S3</td>
+<td style="text-align: right;">312.9</td>
+<td style="text-align: right;">978.0</td>
+<td style="text-align: right;">0.7390–0.7719</td>
+<td style="text-align: right;">81.65–97.51</td>
+</tr>
+<tr>
+<td>S4</td>
+<td style="text-align: right;">320.7</td>
+<td style="text-align: right;">1011.0</td>
+<td style="text-align: right;">0.7367–0.7714</td>
+<td style="text-align: right;">81.59–97.69</td>
+</tr>
+<tr>
+<td>S5</td>
+<td style="text-align: right;">305.1</td>
+<td style="text-align: right;">967.4</td>
+<td style="text-align: right;">0.7414–0.7740</td>
+<td style="text-align: right;">81.92–97.94</td>
+</tr>
+<tr>
+<td>S6</td>
+<td style="text-align: right;">272.0</td>
+<td style="text-align: right;">960.4</td>
+<td style="text-align: right;">0.7419–0.7776</td>
+<td style="text-align: right;">81.61–98.05</td>
+</tr>
+<tr>
+<td>S7</td>
+<td style="text-align: right;">199.6</td>
+<td style="text-align: right;">780.5</td>
+<td style="text-align: right;">0.7605–0.7863</td>
+<td style="text-align: right;">81.74–98.03</td>
+</tr>
+<tr>
+<td>S8</td>
+<td style="text-align: right;">425.5</td>
+<td style="text-align: right;">1399.1</td>
+<td style="text-align: right;">0.6991–0.7602</td>
+<td style="text-align: right;">79.69–97.35</td>
+</tr>
+</tbody>
+</table></div>
+<p>八星中最大的 28 日平均偏心率峰峰值由原两面的 0.1301 变为 0.0611，近月点幅角的最大峰峰值由 26.97° 变为 17.66°。平滑用每小时的瞬时根数，窗口为 672 个点、每天移动一次。该统计没有进行严格的平根数变换。最低高度相对 1737.4 km 参考球面，不等于对全球山峰的最小净空。</p>
+<p><a class="picture" href="slow.png" title="查看原图"><img alt="近月点幅角与偏心率" src="slow.png"/></a></p>
+<p>十年高度有界支持有限任务期的数值判断。<a href="https://ntrs.nasa.gov/citations/20080041459">NASA 的月球冻结轨道研究</a>以平均偏心率和近月点幅角的长期漂移为重要判据。若要证明长期冻结，还需在明确的平均动力学模型中求平衡或周期解，量化慢变量的长期漂移与稳定域，并用多历元、更长时段和更完整摄动力检查工程容差。即使单星近月点稳定，多星相位与互相接近也需单独控制。</p>
+<p><a href="data/allorbits.csv">全工况轨道极值</a> · <a href="data/perilunes.csv">逐圈近月点</a> · <a href="data/rolling.csv">28 天滑动平均</a></p>
+<h2 id="s6">6　怎样选出这组初值</h2>
+<ol>
+<li>先用 GMAT 采样 35 天地球相对月球的轨迹，估计地球轨道面法向。用简化第三体模型的 cos² I ≈ 3(1−e²)/5 生成顺行和逆行起点，I 相对该参考面。将起点转到月心惯性系，使远月点偏向南半球。20 组节点各作 3 次 220 天、8×8 阶次预试验。用 i 增量 1.7°、ω 增量 3.3° 估计高度响应，借助受限 Powell 法修正起点。预试验只用于给出搜索种子。初始冻结条件与极区轨道设计背景见<a href="https://jdse.bit.edu.cn/fileSKTCXB/journal/article/sktcxb/2020/3/PDF/sktcxb-zhouwenyan.pdf">周文艳等的研究</a>。</li>
+<li>以 20 组轨道面各 4 个独立相位为主样本，补上 24 条变体和原两面 8 条轨迹。联合改变 e、i、ω、初始轨道面数、Ω 和逐星 M。候选库 e 为 0.720 至 0.777，i 为 57.33 至 126.41°，ω 为 84.80 至 95.59°，含 21 个 Ω 值和 88 个 M 值。轨道面和相位可不均匀。没有把同一条轨迹沿时间平移来代替另一颗星。</li>
+<li>112 条独立初值中，5 条在十年内达到月心距终止条件，6 条虽跑满十年但最低高度不足 100 km，保留 101 条。对 5,050 个星对按 10 分钟相对线段预筛，近接候选用原 GMAT 轨迹作局部插值细化。已判定不合格的星对可提前退出，初筛距离仅用于选型。</li>
+<li>在通过单星筛选的离散库内，枚举一面和两面的八星组合。三至八面使用随机生成、整面替换及逐星交换，按面数分组。主搜索种子为 20261201，共评估 142,763 个首轮不同组合。先在 2,048 个随机时刻计算几何指标和覆盖代价，再用 48,000 个时刻算 DOP 分位数、十年五分钟网格算覆盖。局部交换单独记录，和主搜索有重叠。最终将 11 组构型在完整分钟网格复核。</li>
+<li>淘汰未通过高度和间距要求的构型，优先全部分钟达到五星，其次四星，再以 J 由小到大选取。对含三座信标的 DOP，J = (V95 + G95)/2 + 3 f₅ + 10 f₄ + 45 f₃ + P + 0.015 max(20 − d, 0) + 0.1 max(3 − n, 0) + 0.4 max(2 − n, 0)。fₖ 为不足 k 星的样本比例，d 为最近间距（km），n 为最少可见星数。P 为八星的 0.5 Δe₂₈ + 0.002 Δω₂₈ + 0.0007 max(180 − hmin, 0) 的平均值，Δ 表示峰峰值，角度用度，高度用 km。</li>
+</ol>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>初始面数</th>
+<th style="text-align: right;">初筛组合</th>
+<th style="text-align: right;">间距初筛通过</th>
+<th style="text-align: right;">分钟复核通过高度和间距</th>
+<th style="text-align: right;">最少星数</th>
+<th style="text-align: right;">≥5 星</th>
+<th style="text-align: right;">间距 km</th>
+<th style="text-align: right;">J</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">10,762</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">22,000</td>
+<td style="text-align: right;">1,348</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">95.98%</td>
+<td style="text-align: right;">12.56</td>
+<td style="text-align: right;">2.587</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">22,000</td>
+<td style="text-align: right;">4,922</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.25%</td>
+<td style="text-align: right;">16.23</td>
+<td style="text-align: right;">2.407</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">22,000</td>
+<td style="text-align: right;">7,414</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.72%</td>
+<td style="text-align: right;">16.23</td>
+<td style="text-align: right;">2.355</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align: right;">22,000</td>
+<td style="text-align: right;">9,143</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">98.35%</td>
+<td style="text-align: right;">16.23</td>
+<td style="text-align: right;">2.328</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align: right;">22,000</td>
+<td style="text-align: right;">10,123</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">97.76%</td>
+<td style="text-align: right;">18.83</td>
+<td style="text-align: right;">2.329</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">22,000</td>
+<td style="text-align: right;">10,958</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">97.69%</td>
+<td style="text-align: right;">20.39</td>
+<td style="text-align: right;">2.351</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中性能列取各组已复核方案中按相同规则排序的第一名，破折号表示无通过复核的入围方案。编号 solution/rank_0 为本次选定构型，J = 2.32776。初筛和交换时采用近似评分，最终按完整分钟数据重算。共面、相位和离散参数受轨迹库限制，没有穷举任意实数根数，也未纳入组网发射成本。权重由本次工程目标选取。不同权重、多历元或鲁棒性参与优化都可能得到不同方案。要主张数学全局最优，需要定义完整可行域和代价函数，再给出遍历或可核查的全局下界与最优间隙。</p>
+<p><a href="search/catalogue.csv">轨迹库与淘汰记录</a> · <a href="search/counts.csv">按面数统计</a> · <a href="search/ranking.csv">筛选阶段</a> · <a href="search/compare.csv">入围构型逐分钟复核</a></p>
+<h2 id="s7">7　动力学、几何与复算边界</h2>
+<ul>
+<li>使用 GMAT R2026a、DE405、月心动力学，地球和太阳作为点质量第三体。月球引力取 GMAT 自带 GRAIL GRGM900C 文件，标称截断至 32×32，复核至 50×50。采用 <a href="https://documentation.help/GMAT/Propagator.html">GMAT 默认球形光压模型</a>，假设干质量 250 kg、有效受光面积 5 m²、Cr = 1.4、太阳辐照度 1361 W/m²。缺少实际星体参数，未加入时变姿态、反照辐射或推力。</li>
+<li>自适应 RK89 标称精度设置为 1e−10，最大步长 1500 s。收紧组为 1e−11 和 900 s。每星自同一历元连续独立传播，过程无轨控和年度重置。5 年和 10 年按日历周年计 1826 和 3653 天。达到月心距 1737.4 km 或 3653 天时停止。</li>
+<li>输出 Luna / BodyFixed 位置，在沙克尔顿坑底 P1（约 89.6601°S、129.1721°E）用原项目 20 m DEM、0.5° 方位分箱地平线判定卫星可见。算法以设计矩阵同时估计三维位置和接收机钟差。三信标假设持续可见、等权、同步。几何可解只代表采样点满足求解条件，未计链路中断、测距误差和设备可靠度。覆盖为一分钟采样统计，不能排除采样间隙中的短时缺星。</li>
+<li>以五次样条重采样位置，利用径向速度变号定位逐圈近月点。在每个最长 35 天的分段内筛查 28 个星对的分钟相对线段，再在原始惯性系星历上局部求极小。标称、对照和误差长弧中每组最低高度及最近星间距事件，均从事件前约 37 分钟的已存状态起，用 GMAT 最大步长 1 s 局部重算。16 个事件的两种估计最大差值为 0.136 m。该差值用于评估局部插值，不能界定十年积分漂移。</li>
+<li>另见 <a href="data/site.csv">站点坐标</a>、<a href="data/beacons.csv">信标位置</a>、<a href="data/horizon.csv">地形遮挡</a> 和 <a href="gmat/manifest.csv">GMAT 文件索引</a>。GMAT 脚本副本仅把报告文件名改为独立相对路径，原始执行日志保留运行时的路径。轨道数据和对照表均由本地运行产生。</li>
+</ul>
+<h2 id="s8">8　复现步骤</h2>
+<p>从本目录运行以下命令，使用新的英文工作目录。需要本项目的 scripts 和 data 目录、GMAT R2026a 及 <a href="src/requirements.txt">Python 依赖</a>。<a href="src/versions.txt">版本与输入摘要</a> 记录了运行环境。默认 GMAT 程序为 D:/gmat-win-R2026a/bin/GmatConsole.exe，可用 --gmat 指定其他位置。</p>
+<pre><code class="language-powershell">python src/reproduce.py --mode nominal --work D:/gmat_work/replay_nominal
+python src/reproduce.py --mode validate --work D:/gmat_work/replay_validate
+python src/reproduce.py --mode full --work D:/gmat_work/replay_full
+</code></pre>
+<p>第一条只重跑选定的八颗星和极值复核。第二条增加高阶引力、积分精度、光压、误差和重组试验。第三条还会重建基准、轨道库、搜索和四面备选对照，局部交换同时使用存档的两次阶段性排名作为起点。三条命令独立，按需运行一条即可。结果见新目录中 solution/winner.txt 指向的目录及其 performance.csv。原始工作目录为 D:/gmat_work/joint10，逐积分步星历留在该目录以节省项目空间。</p></section></article></main></body></html>

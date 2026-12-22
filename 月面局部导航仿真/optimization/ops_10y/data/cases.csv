@@ -1,0 +1,12 @@
+﻿case,insertion,cycle,band,guard,extra,draw,degree,tight
+plain,balanced,28,1,0,0,1,32,False
+economy,cheap,56,4,0,0,1,32,False
+guard1,cheap,28,4,20,2,1,32,False
+guard2,cheap,28,4,20,2,2,32,False
+guard3,cheap,28,4,20,2,3,32,False
+higher,cheap,28,4,20,2,1,50,False
+noavoid,cheap,28,4,0,0,1,32,False
+tighter,cheap,28,4,20,2,1,32,True
+econ2,cheap,56,4,0,0,2,32,False
+econ3,cheap,56,4,0,0,3,32,False
+econ50,cheap,56,4,0,0,1,50,False

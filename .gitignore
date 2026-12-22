@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.pit_view_cache/
+月面局部导航仿真/pit_view_cache/
+.screenshots/
+~$*.docx
+~$*.pptx

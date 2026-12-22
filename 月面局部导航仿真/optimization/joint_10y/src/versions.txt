@@ -1,0 +1,17 @@
+Python 3.10.11
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.3
+numba==0.66.0
+matplotlib==3.10.8
+SHA-256
+34c3b6669ee63c8b7e8a5fbbc66f7a5b84a7ec1506cf627ac55aa0a5ae3bf254  scripts/optimize_elfo.py
+df7dd723e2d0f2bcbff55510024910e2335934ce8b03ffa62169c52375063c37  scripts/site_geometry.py
+dd6243094c04317a928f3640a8273d34d2b7ac9af0eab26ecb40018bb9809df0  scripts/gmat_bank.py
+32079f6220947e2f45a3179353a7eccf74f76c3478fe4b1f913d30007dcc6e84  scripts/gen_elfo_gmat.py
+b7e197d085d3aae4cbb79d5dff05588a7005ea72b0e78453e644c5941b7f5d77  data/dem/shackleton_20m.npy
+55c39b051b00a4ed200b409740b6dbb485a5e6151b4c1ca9f4de47a0fd90f4c2  data/dem/shackleton_20m_meta.npz
+36c880ad6c3f5e69b2e7e90c9d9cec4086eced9c1073fc5b289966d54db15f5f  bin/GmatConsole.exe
+22ad5b5346f546a199041188cf3ce44832ac47bfd93e232d2e7a824d5794e7d3  data/gravity/luna/grgm900c.cof
+d047c43e67b32aa842fe3c0014ae174ad6c2f1f73382bd4f46d98fe7a05be953  data/planetary_ephem/spk/DE405AllPlanets.bsp
+96017d361fda96801547dc7846c25d4a529ad48128a2aa849962966ad5b95eeb  data/time/tai-utc.dat

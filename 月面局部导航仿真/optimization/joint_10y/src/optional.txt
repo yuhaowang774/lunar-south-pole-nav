@@ -1,0 +1,4 @@
+# Rendering the HTML report and running the browser checks only
+markdown==3.10.2
+beautifulsoup4==4.14.3
+playwright==1.60.0
