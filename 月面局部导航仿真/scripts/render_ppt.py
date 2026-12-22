@@ -1,6 +1,6 @@
 import os, win32com.client as win32
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ppt = os.path.join(ROOT, '题目2-汇报PPT-月球南极局部卫星导航方案.pptx')
+ppt = os.path.join(ROOT, '课程资料', '初版汇报', '题目2-汇报PPT-月球南极局部卫星导航方案.pptx')
 outdir = os.path.join(ROOT, '月面局部导航仿真', 'render')
 os.makedirs(outdir, exist_ok=True)
 for f in os.listdir(outdir):

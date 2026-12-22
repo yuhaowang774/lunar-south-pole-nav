@@ -7,3 +7,8 @@ __pycache__/
 .screenshots/
 ~$*.docx
 ~$*.pptx
+
+# Local slide builds, previews and linked dependencies
+/.codex-separation-10km/
+/月面局部导航仿真/render/
+node_modules/

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """在 PPT 第 5 页后插入「载波相位 RTK 扩展」页，并同步第 5 页与总结页文字"""
-import os, shutil
+import os, shutil, tempfile
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
@@ -9,8 +9,8 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.oxml.ns import qn
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PPTX = os.path.join(os.path.dirname(ROOT), '题目2-汇报PPT-月球南极局部卫星导航方案.pptx')
-BAK = r'c:\Users\WYH01\AppData\Local\Temp\pit_view_proto\backup_before_rtk_slide.pptx'
+PPTX = os.path.join(os.path.dirname(ROOT), '课程资料', '初版汇报', '题目2-汇报PPT-月球南极局部卫星导航方案.pptx')
+BAK = os.path.join(tempfile.gettempdir(), 'pit_view_proto', 'backup_before_rtk_slide.pptx')
 
 FONT = 'Microsoft YaHei'
 TEAL = '1C6E7D'
@@ -126,6 +126,7 @@ def replace_text(shape, new_text):
 
 def main():
     if not os.path.exists(BAK):
+        os.makedirs(os.path.dirname(BAK), exist_ok=True)
         shutil.copy2(PPTX, BAK)
     prs = Presentation(PPTX)
     if len(prs.slides) != 10:
